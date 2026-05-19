@@ -1,0 +1,32 @@
+{
+  "name": "excel-distributed-cluster",
+  "version": "1.0.0",
+  "description": "Cluster distribuído (Publisher/Subscriber) para processamento pesado de arquivos Excel utilizando BullMQ + Redis.",
+  "private": true,
+  "main": "dist/master/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "rebuild": "npm run clean && npm run build",
+    "start:master": "node dist/master/index.js",
+    "start:worker": "node dist/worker/index.js",
+    "dev:master": "ts-node-dev --respawn --transpile-only src/master/index.ts",
+    "dev:worker": "ts-node-dev --respawn --transpile-only src/worker/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "bullmq": "^5.34.0",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "ioredis": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "rimraf": "^6.0.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.5.3"
+  }
+}

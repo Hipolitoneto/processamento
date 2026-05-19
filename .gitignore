@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+data.xlsx
+*.xlsx
+!example.xlsx
